@@ -1,27 +1,24 @@
 class Heartbeat {
 
-    constructor() {
-        this._element = document.createElement('div');
-        this._intervalId = null;
-    }
-        
-    on() {
-        clearInterval(this._intervalId);
-        this._element.classList.remove('off');
-        this._intervalId = setInterval(() => {
-            this._element.classList.toggle('on');
-        }, 2000);
-    }
+    constructor(onFlashRate, offFlashRate) {
+    this._element = document.createElement('div');
+    this._intervalId = null;
+    this.onFlashRate = onFlashRate;
+    this.offFlashRate = offFlashRate;
+}
 
-    off() {
-        clearInterval(this._intervalId);
-        this._element.classList.remove('on');
-        this._intervalId = setInterval(() => {
-            this._element.classList.toggle('off');
-        }, 1000);
-    }
+on() {
+    clearInterval(this._intervalId);
+    this._element.classList.remove('off');
+    this._intervalId = setInterval(() => {
+        this._element.classList.toggle('on');
+    }, this.onFlashRate);
+}
 
-    get element() {
-        return this._element;
-    }
+off() {
+    clearInterval(this._intervalId);
+    this._element.classList.remove('on');
+    this._intervalId = setInterval(() => {
+        this._element.classList.toggle('off');
+    }, this.offFlashRate);
 }
