@@ -26,13 +26,13 @@
     <script>
 
         onload = function() {
-            var heartbeat = new Heartbeat();
-            var heartbeatElement = heartbeat.element;
-            heartbeatElement.classList.add('heartbeat');
-            document.body.appendChild(heartbeatElement);
-            document.querySelector('#onButton').onclick = () => heartbeat.on();
-            document.querySelector('#offButton').onclick = () => heartbeat.off();
-        }
+    var heartbeat = new Heartbeat();
+    var heartbeatElement = heartbeat.element;
+    heartbeatElement.classList.add('heartbeat');
+    document.body.appendChild(heartbeatElement);
+    document.querySelector('#onButton').onclick = () => heartbeat.on();
+    document.querySelector('#offButton').onclick = () => heartbeat.off();
+}
 
     </script>
 </head>
